@@ -63,7 +63,7 @@ spec:
       - ""
       - --no_proxy
       - ""
-      - "--mlPipelineServiceTLSEnabled"
+      - "--ml_pipeline_service_tls_enabled"
       - "false"
       - --log_level
       - "3"
@@ -275,7 +275,7 @@ spec:
       - ""
       - --no_proxy
       - ""
-      - "--mlPipelineServiceTLSEnabled"
+      - "--ml_pipeline_service_tls_enabled"
       - "false"
       - --log_level
       - "3"

@@ -259,7 +259,7 @@ func Test_initPodSpecPatch_acceleratorConfig(t *testing.T) {
 			"",
 		},
 	}
-	//todo: setting tls to false for now.
+
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			podSpec, err := initPodSpecPatch(
@@ -272,7 +272,7 @@ func Test_initPodSpecPatch_acceleratorConfig(t *testing.T) {
 				tt.args.pipelineLogLevel,
 				tt.args.publishLogs,
 				"false",
-				false,
+				true,
 			)
 			if tt.wantErr {
 				assert.Nil(t, podSpec)

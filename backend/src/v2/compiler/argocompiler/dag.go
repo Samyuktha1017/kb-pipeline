@@ -571,14 +571,14 @@ func (c *workflowCompiler) addDAGDriverTemplate() string {
 		"--http_proxy", proxy.GetConfig().GetHttpProxy(),
 		"--https_proxy", proxy.GetConfig().GetHttpsProxy(),
 		"--no_proxy", proxy.GetConfig().GetNoProxy(),
-		"--mlPipelineServiceTLSEnabled", strconv.FormatBool(c.mlPipelineServiceTLSEnabled),
+		"--ml_pipeline_service_tls_enabled", strconv.FormatBool(c.mlPipelineServiceTLSEnabled),
 	}
 	if c.cacheDisabled {
 		args = append(args, "--cache_disabled")
 	}
-	//if c.mlPipelineServiceTLSEnabled {
-	//	args = append(args, "--mlPipelineServiceTLSEnabled")
-	//}
+	if c.mlPipelineServiceTLSEnabled {
+		args = append(args, "--ml_pipeline_service_tls_enabled")
+	}
 	if value, ok := os.LookupEnv(PipelineLogLevelEnvVar); ok {
 		args = append(args, "--log_level", value)
 	}
@@ -607,9 +607,8 @@ func (c *workflowCompiler) addDAGDriverTemplate() string {
 			},
 		},
 		Container: &k8score.Container{
-			Image:   c.driverImage,
-			Command: c.driverCommand,
-			//todo: should there be an option to use original env here?
+			Image:     c.driverImage,
+			Command:   c.driverCommand,
 			Env:       MLPipelineServiceEnv,
 			Args:      args,
 			Resources: driverResources,

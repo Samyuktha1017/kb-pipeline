@@ -46,7 +46,7 @@ var (
 	logLevel                       = flag.String("log_level", "1", "The verbosity level to log.")
 	publishLogs                    = flag.String("publish_logs", "true", "Whether to publish component logs to the object store")
 	cacheDisabledFlag              = flag.Bool("cache_disabled", false, "Disable cache globally.")
-	mlPipelineServiceTLSEnabledStr = flag.String("mlPipelineServiceTLSEnabled", "false", "Set to 'true' if mlpipeline api server serves over TLS (default: 'false').")
+	mlPipelineServiceTLSEnabledStr = flag.String("ml_pipeline_service_tls_enabled", "false", "Set to 'true' if mlpipeline api server serves over TLS (default: 'false').")
 )
 
 func main() {
@@ -111,9 +111,10 @@ func run() error {
 		return nil
 	case "container":
 		clientOptions := &client_manager.Options{
-			MLMDServerAddress: launcherV2Opts.MLMDServerAddress,
-			MLMDServerPort:    launcherV2Opts.MLMDServerPort,
-			CacheDisabled:     launcherV2Opts.CacheDisabled,
+			MLMDServerAddress:    launcherV2Opts.MLMDServerAddress,
+			MLMDServerPort:       launcherV2Opts.MLMDServerPort,
+			CacheDisabled:        launcherV2Opts.CacheDisabled,
+			MLPipelineTLSEnabled: launcherV2Opts.MLPipelineTLSEnabled,
 		}
 		clientManager, err := client_manager.NewClientManager(clientOptions)
 		if err != nil {

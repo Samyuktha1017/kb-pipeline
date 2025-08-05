@@ -205,9 +205,9 @@ func initPodSpecPatch(
 		fmt.Sprintf("$(%s)", component.EnvMetadataPort),
 		"--publish_logs", publishLogs,
 	}
-	/*	if mlPipelineTLSEnabled == "true" {
-		launcherCmd = append(launcherCmd, "--mlPipelineServiceTLSEnabled")
-	}*/
+	if mlPipelineTLSEnabled == true {
+		launcherCmd = append(launcherCmd, "--ml_pipeline_service_tls_enabled")
+	}
 	if cacheDisabled == "true" {
 		launcherCmd = append(launcherCmd, "--cache_disabled")
 	}

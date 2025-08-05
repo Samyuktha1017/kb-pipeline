@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ml-pipeline
+spec:
+  template:
+    spec:
+      volumes:
+        - name: kfp-api-tls-cert
+          secret:
+            secretName: kfp-api-tls-cert
+      containers:
+        - name: ml-pipeline-api-server
+          image: domain.local/apiserver:local
+          volumeMounts:
+            - name: kfp-api-tls-cert
+              mountPath: "/etc/kubernetes/pki"
+              readOnly: true
+          args:
+            - "--config=/config"
+            - "--sampleconfig=/config/sample_config.json"
+            - "-logtostderr=true"
+            - "--tlsCertPath=/etc/tls/certs/tls.crt"
+            - "--tlsCertKeyPath=/etc/tls/certs/tls.key"

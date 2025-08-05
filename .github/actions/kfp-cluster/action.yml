@@ -77,8 +77,8 @@ runs:
           ARGS="${ARGS} --cache-disabled"
         elif [ "${{inputs.pipeline_store }}" = "kubernetes" ]; then
           ARGS="${ARGS}  --deploy-k8s-native"
-        elif [ "${{inputs.pod_to_pod_tls_enabled }}" = "false"]; then
-          ARGS="${ARGS} --tls-enabled
+        elif [ "${{inputs.pod_to_pod_tls_enabled }}" = "true" ]; then
+          ARGS="${ARGS} --tls-enabled"
         fi
         
         ./.github/resources/scripts/deploy-kfp.sh $ARGS

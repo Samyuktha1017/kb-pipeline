@@ -65,7 +65,7 @@ spec:
       - ""
       - --no_proxy
       - ""
-      - --mlPipelineServiceTLSEnabled
+      - --ml_pipeline_service_tls_enabled
       - "false"
       env:
         - name: ML_PIPELINE_SERVICE_HOST
@@ -329,7 +329,7 @@ spec:
       - ""
       - --no_proxy
       - ""
-      - --mlPipelineServiceTLSEnabled
+      - --ml_pipeline_service_tls_enabled
       - "false"
       env:
         - name: ML_PIPELINE_SERVICE_HOST

@@ -87,7 +87,7 @@ var (
 	publishLogs       = flag.String("publish_logs", "true", "Whether to publish component logs to the object store")
 	cacheDisabledFlag = flag.Bool("cache_disabled", false, "Disable cache globally.")
 
-	mlPipelineServiceTLSEnabledStr = flag.String("mlPipelineServiceTLSEnabled", "false", "Set to 'true' if mlpipeline api server serves over TLS (default: 'false').")
+	mlPipelineServiceTLSEnabledStr = flag.String("ml_pipeline_service_tls_enabled", "false", "Set to 'true' if mlpipeline api server serves over TLS (default: 'false').")
 )
 
 // func RootDAG(pipelineName string, runID string, component *pipelinespec.ComponentSpec, task *pipelinespec.PipelineTaskSpec, mlmd *metadata.Client) (*Execution, error) {
@@ -191,20 +191,20 @@ func drive() (err error) {
 		return err
 	}
 	options := driver.Options{
-		PipelineName:     *pipelineName,
-		RunID:            *runID,
-		RunName:          *runName,
-		RunDisplayName:   *runDisplayName,
-		Namespace:        namespace,
-		Component:        componentSpec,
-		Task:             taskSpec,
-		DAGExecutionID:   *dagExecutionID,
-		IterationIndex:   *iterationIndex,
-		PipelineLogLevel: *logLevel,
-		PublishLogs:      *publishLogs,
-		CacheDisabled:    *cacheDisabledFlag,
-		DriverType:       *driverType,
-		TaskName:         *taskName,
+		PipelineName:         *pipelineName,
+		RunID:                *runID,
+		RunName:              *runName,
+		RunDisplayName:       *runDisplayName,
+		Namespace:            namespace,
+		Component:            componentSpec,
+		Task:                 taskSpec,
+		DAGExecutionID:       *dagExecutionID,
+		IterationIndex:       *iterationIndex,
+		PipelineLogLevel:     *logLevel,
+		PublishLogs:          *publishLogs,
+		CacheDisabled:        *cacheDisabledFlag,
+		DriverType:           *driverType,
+		TaskName:             *taskName,
 		MLPipelineTLSEnabled: mlPipelineServiceTLSEnabled,
 	}
 	var execution *driver.Execution
